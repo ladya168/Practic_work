@@ -6,10 +6,16 @@ class Settings(BaseSettings):
     DB_PASS: str
     DB_NAME: str
     API_KEY: str
+    DB_SQLITE_NAME: str
+
 
     @property
-    def db_url(self):
+    def db_url_postgres(self):
         return f"postgresql+psycopg://{self.DB_USER}:{self.DB_PASS}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+
+    @property
+    def db_url_sqlite(self):
+        return f"sqlite+aiosqlite:///{self.DB_SQLITE_NAME}.db"
 
     @property
     def api_key(self):
